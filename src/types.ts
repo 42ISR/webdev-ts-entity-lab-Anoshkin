@@ -1,9 +1,11 @@
-export interface Root {
-  data: Daum[]
-  meta: Meta
+export interface IStrapiResponse<T> {
+  data: T[]
+  meta: IMeta
 }
 
-export interface Daum {
+export type Trarity = "common" | "uncommon" | "rare" | "special"
+
+export interface IPeglinOrbs {
   id: number
   documentId: string
   orbsName: string
@@ -13,15 +15,15 @@ export interface Daum {
   createdAt: string
   updatedAt: string
   publishedAt: string
-  rarity: string
+  rarity: Trarity
   orbArt: any
 }
 
-export interface Meta {
-  pagination: Pagination
+export interface IMeta {
+  pagination: IPagination
 }
 
-export interface Pagination {
+export interface IPagination {
   page: number
   pageSize: number
   pageCount: number
